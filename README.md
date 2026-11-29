@@ -34,15 +34,20 @@ They'll be available at `https://www.kailashganesh.com/images/my-image.jpg`.
 
 ## Publishing
 
-Commit and push to the `source` branch. GitHub Actions builds the site and
-deploys it to GitHub Pages automatically. No commit message tricks, no manual
-build step.
+`source` is the default branch and the single source of truth. Pull, write,
+push — that's the whole workflow. GitHub Actions builds the site and deploys it
+to GitHub Pages automatically. No commit message tricks, no manual build step.
 
 ```bash
+git pull --rebase        # only needed if you've edited from another device
+# write in SoloMD...
 git add content/posts/my-new-post.md
 git commit -m "new post: my new post"
-git push origin source
+git push
 ```
+
+If you use SoloMD's built-in GitHub sync instead, point it at the `source`
+branch. A pushed post with `draft: false` goes live in about 30 seconds.
 
 ## Previewing locally
 
@@ -67,7 +72,7 @@ Then open http://localhost:1313/.
 
 - The theme (`ananke`) is vendored directly in this repo. It has a few small
   local patches so it works with current Hugo. You should never need to touch it.
-- The `master` branch is the old built-site branch and is no longer used.
-  Everything happens on `source`.
+- `source` is the default branch. The old `master` branch (built HTML from
+  2023) has been retired, with a tag `archive/master-2023` preserving it.
 - Do not commit the generated `public/` or `resources/` folders — they're
   ignored.
