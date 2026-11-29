@@ -1,4 +1,21 @@
-baseURL = 'https://kailashganesh.github.io/'
+baseURL = 'https://www.kailashganesh.com/'
 languageCode = 'en-us'
 title = 'Kailash Ganesh'
 theme = 'ananke'
+
+# Uses git history to fill in dates for posts that don't specify one.
+enableGitInfo = true
+
+[params]
+  description = 'Batteries not included.'
+  author = 'Kailash Ganesh'
+
+# Allow raw HTML inside Markdown posts.
+[markup.goldmark.renderer]
+  unsafe = true
+
+# If a post has no date in its front matter, try the filename
+# (e.g. 2026-11-29-my-post.md), then the first git commit.
+[frontmatter]
+  date = ['date', 'publishDate', 'lastmod', ':filename', ':git']
+  lastmod = ['lastmod', 'modified', 'date', 'publishDate', ':git']
